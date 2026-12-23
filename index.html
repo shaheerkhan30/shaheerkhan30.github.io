@@ -251,6 +251,49 @@ nav.open .nls{opacity:1;visibility:visible;transform:none}
 .note2{font-size:14px;color:var(--soft);padding-left:14px;border-left:3px solid var(--wool)}
 @media(max-width:860px){.mini,.mini.flip{grid-template-columns:1fr}.mini.flip .media{order:0}}
 
+/* expandable projects */
+.pj{border-radius:26px}
+.pj+.pj{margin-top:18px}
+.pjh{position:relative;display:grid;grid-template-columns:230px minmax(0,1fr) auto;grid-template-areas:"img txt more" "img num more";grid-template-rows:1fr auto;gap:12px clamp(18px,2.6vw,32px);padding:14px;align-items:center;cursor:pointer}
+.pth{grid-area:img;align-self:stretch;min-height:178px;border-radius:16px;overflow:hidden;position:relative}
+.pth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pjh:hover .pth img,.pj.open .pth img{transform:scale(1.06)}
+.ptx{grid-area:txt;align-self:end;padding-top:6px}
+.ptx h3{font-size:clamp(20px,2.3vw,27px);margin:6px 0 8px}
+.ptx h3 button{all:unset;cursor:pointer}
+.ptx h3 button::after{content:"";position:absolute;inset:0;border-radius:26px;z-index:1}
+.ptx h3 button:focus-visible::after{outline:3px solid var(--pebd);outline-offset:2px}
+.ptx p{color:var(--soft);margin:0;text-wrap:pretty}
+.pjh .mnums{grid-area:num;align-self:start;border:0;padding:0 0 6px}
+.pjh .mnums b{font-size:22px}
+.pmore{grid-area:more;display:flex;flex-direction:column;align-items:center;gap:10px;width:104px;font-size:13px;font-weight:600;color:var(--pebd)}
+.pmore .lbl{order:2}
+.pj .in2{padding:0 clamp(14px,2.4vw,30px) 26px}
+.pj .in2 .mini{border-top:1px solid var(--line);padding-top:clamp(22px,3vw,36px)}
+.pj .vid:not(.one){padding-top:28px}
+.pjx{display:flex;margin:26px auto 0;min-height:44px}
+#projects article.pj{transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),filter .5s,background .3s,box-shadow .3s}
+.xp.flash,.feat.flash{animation:flash 1.8s ease-out 1}
+@media(max-width:860px){.pjh{grid-template-columns:180px minmax(0,1fr) auto}.pjh .mnums{gap:10px 18px}.pj .vid:not(.one){max-width:460px;margin-inline:auto}}
+@media(max-width:760px){
+.pjh{grid-template-columns:104px minmax(0,1fr);grid-template-areas:"img txt" "num num" "more more";grid-template-rows:auto;gap:14px}
+.pth{min-height:0;aspect-ratio:1;align-self:start}
+#p-rc .pth img{object-position:66% 50%!important}
+.qa .vid{max-width:220px!important}
+.slide img{max-height:280px!important}.slide{min-height:0}
+#pl a{padding:10px 8px}#pl .g{display:none}#pl .n{font-size:18px;grid-row:auto}#pl .go{grid-row:auto}
+.nums b{font-size:24px}
+.ptx{align-self:center;padding:0}
+.ptx .kick{font-size:12px;line-height:1.35;display:block}
+.ptx h3{font-size:19px;margin:4px 0 6px}
+.ptx p{font-size:14.5px;line-height:1.45}
+.pjh .mnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 4px}
+.pjh .mnums b{font-size:19px}
+.pjh .mnums span{display:block;font-size:12.5px;line-height:1.3;margin-top:2px}
+.pmore{flex-direction:row;justify-content:space-between;width:auto;border-top:1px solid var(--line);padding:10px 4px 0;font-size:14px}
+.pmore .lbl{order:0}
+}
+
 /* early builds */
 .ebs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:clamp(24px,4vw,48px)}
 .eb{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;align-items:center}
@@ -475,7 +518,7 @@ em[data-n]{font-style:normal;font-size:inherit;color:inherit}
             <path class="ground" d="M4 151H476"/>
             <ellipse class="shade" cx="108" cy="152" rx="46" ry="4"/><ellipse class="shade" cx="372" cy="152" rx="46" ry="4"/>
             <path id="bar" fill="none" stroke="#8c817e" stroke-width="7" stroke-linecap="round"/>
-            <g class="plates" id="pl"></g><g class="plates" id="pr"></g>
+            <g class="plates" id="plateL"></g><g class="plates" id="plateR"></g>
           </svg>
         </button>
         <p class="cap"><b>In The Gym</b><span id="reps">Tap To Lift</span></p>
@@ -566,99 +609,131 @@ em[data-n]{font-style:normal;font-size:inherit;color:inherit}
       <div class="pbody">
         <span class="kick">Club Project · McMaster Solar Car · With Timothy Shih</span>
         <h3>5-Channel Bypass Diode Board</h3>
-        <p>When one cell in a solar array is shaded or damaged, it chokes the current for its whole string and can overheat. Bypass diodes give that current a path around the bad cell so the rest of the array keeps producing power.</p>
+        <p>When a solar cell is shaded or damaged, it chokes its whole string and can overheat. This board gives the current a path around it, so the rest of the array keeps producing power.</p>
         <div class="nums">
           <div><b data-n="5">0</b><span>Channels</span></div>
           <div><b>~<em data-n="20">0</em>%</b><span>Smaller Footprint</span></div>
           <div><b data-n="0">0</b><span>DRC Errors</span></div>
         </div>
-        <h4>What I Did</h4>
         <ul>
-          <li>Designed the schematic and board layout from scratch in Altium Designer, using SM74611 smart bypass diodes and a connector on each of the 5 channels.</li>
-          <li>Used polygon copper pours for the high-current paths, which carry more current than standard traces can.</li>
-          <li>Tightened the board geometry to cut the footprint by about 20%, then ran Design Rule Checks across all 5 channels with zero errors.</li>
+          <li>Designed the schematic and layout from scratch in Altium Designer, with SM74611 smart bypass diodes.</li>
+          <li>Routed the high-current paths with wide copper pours and passed every Design Rule Check.</li>
         </ul>
         <div class="chips"><span>Altium Designer</span><span>PCB Design</span><span>Schematic Capture</span><span>Power Electronics</span></div>
       </div>
     </article>
 
     <div class="sub"><h3>Personal Projects</h3><span>Built On My Own Time</span></div>
-    <article class="mini" id="p-r2" data-tags="robotics code">
-      <div class="media vid">
-        <figure><video src="img/r2d2-walk.mp4" poster="img/r2d2-walk.jpg" muted loop playsinline autoplay preload="metadata" aria-label="R2-D2 robot driving across the floor"></video><figcaption>Finished Build</figcaption></figure>
-        <figure><video src="img/r2d2-test.mp4" poster="img/r2d2-test.jpg" muted loop playsinline autoplay preload="metadata" aria-label="R2-D2 robot during an obstacle avoidance test"></video><figcaption>Testing Obstacle Avoidance</figcaption></figure>
-      </div>
-      <div class="mtext">
-        <span class="kick">Personal Project · Solo Build · May 2024</span>
-        <h3>Autonomous R2-D2 Robot</h3>
-        <p>A self-driving R2-D2 that spots obstacles and steers around them on its own, and that you can also chat with through a serial console.</p>
+    <article class="xp pj" id="p-r2" data-tags="robotics code">
+      <div class="pjh">
+        <div class="pth"><img src="img/r2d2-walk.jpg" alt="" loading="lazy" style="object-position:50% 44%"></div>
+        <div class="ptx">
+          <span class="kick">Personal Project · Solo Build · May 2024</span>
+          <h3><button type="button" aria-expanded="false" aria-controls="p-r2-d">Autonomous R2-D2 Robot</button></h3>
+          <p>A self-driving R2-D2 that spots obstacles and steers around them on its own, and that you can chat with by text.</p>
+        </div>
         <div class="mnums">
           <div><b>&lt;100 ms</b><span>Obstacle Response</span></div>
           <div><b>2–400 cm</b><span>Sensing Range</span></div>
           <div><b>6–8 s</b><span>Chatbot Reply Time</span></div>
         </div>
-        <ul>
-          <li>Wrote autonomous navigation firmware in C++ on Arduino, using ultrasonic sensors for real-time obstacle detection and PWM control of the DC and servo motors.</li>
-          <li>Connected an external chatbot API to a serial console so the robot could hold a real-time text conversation.</li>
-        </ul>
-        <div class="chips"><span>Arduino</span><span>C++</span><span>Ultrasonic Sensors</span><span>DC / Servo Motors</span><span>API Integration</span></div>
+        <span class="pmore" aria-hidden="true"><span class="lbl">See The Build</span><span class="tg"></span></span>
       </div>
+      <div class="more2" id="p-r2-d" inert><div><div class="in2">
+        <div class="mini">
+            <div class="media vid">
+              <figure><video src="img/r2d2-walk.mp4" poster="img/r2d2-walk.jpg" muted loop playsinline preload="none" aria-label="R2-D2 robot driving across the floor"></video><figcaption>Finished Build</figcaption></figure>
+              <figure><video src="img/r2d2-test.mp4" poster="img/r2d2-test.jpg" muted loop playsinline preload="none" aria-label="R2-D2 robot during an obstacle avoidance test"></video><figcaption>Testing Obstacle Avoidance</figcaption></figure>
+            </div>
+            <div class="mtext">
+              <ul>
+                <li>Wrote autonomous navigation firmware in C++ on Arduino, using ultrasonic sensors for real-time obstacle detection and PWM control of the DC and servo motors.</li>
+                <li>Connected an external chatbot API to a serial console so the robot could hold a real-time text conversation.</li>
+              </ul>
+              <div class="chips"><span>Arduino</span><span>C++</span><span>Ultrasonic Sensors</span><span>DC / Servo Motors</span><span>API Integration</span></div>
+            </div>
+        </div>
+        <button type="button" class="btn pjx">Close</button>
+      </div></div></div>
     </article>
 
     <div class="sub"><h3>Coursework</h3><span>Projects From My Classes</span></div>
-    <article class="mini" id="p-qarm" data-tags="robotics code cad">
-      <div class="media qa" id="qaph">
-        <div class="vid one"><figure><video src="img/qarm.mp4" poster="img/qarm.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Robotic arm picking up a sponge and placing it in a bin"></video><figcaption>Scan, Pick And Pack (Sped Up)</figcaption></figure></div>
-        <div class="shots">
-          <div><button type="button" data-cap="Final claw assembly modelled in Autodesk Inventor"><img src="img/qarm-cad.jpg" alt="3D model of the two-gear claw assembly" loading="lazy"></button><span>3D Model In Inventor</span></div>
-          <div><button type="button" data-cap="Exploded assembly drawing with parts list: platform, gears, positioning and ending arms"><img src="img/qarm-exploded.jpg" alt="Exploded assembly drawing of the claw" loading="lazy"></button><span>Exploded Assembly Drawing</span></div>
+    <article class="xp pj" id="p-qarm" data-tags="robotics code cad">
+      <div class="pjh">
+        <div class="pth"><img src="img/qarm.jpg" alt="" loading="lazy" style="object-position:50% 46%"></div>
+        <div class="ptx">
+          <span class="kick">Coursework · ENGINEER 1P13, McMaster · Fall 2025</span>
+          <h3><button type="button" aria-expanded="false" aria-controls="p-qarm-d">Warehouse Robotic Arm</button></h3>
+          <p>Scan a product and the arm picks it up with our custom 3D-printed claw, then drops it in the shipping bin.</p>
         </div>
-      </div>
-      <div class="mtext">
-        <span class="kick">Coursework · ENGINEER 1P13, McMaster · Fall 2025</span>
-        <h3>Warehouse Robotic Arm</h3>
-        <p>A warehouse packing system built on a Q-Arm robot: scan a product's barcode, and the arm moves to that item, grips it with our custom 3D-printed claw and drops it in the shipping bin.</p>
         <div class="mnums">
           <div><b>2-Gear</b><span>Claw Drive</span></div>
           <div><b>x, y, z</b><span>Calibrated Per Product</span></div>
           <div><b>0</b><span>Hard-Coded Product Data</span></div>
         </div>
-        <ul>
-          <li><b>CAD:</b> modelled a translational claw in Autodesk Inventor, driven by a two-gear system off the arm's servo for an even, perpendicular grip on irregular items, with full assembly and part drawings.</li>
-          <li><b>Code:</b> built the Python control program. It reads product data from CSV files instead of hard-coding it, moves to calibrated x, y, z coordinates for each product, and pauses between moves to keep the arm from overheating.</li>
-          <li><b>Testing:</b> 3D printed and tested each version, then resized the servo gear holes and lengthened the claw arms for more contact with each item.</li>
-        </ul>
-        <p class="note2">The scan, move and pick worked end to end on the first item. A loose gear fit on the servo kept the claw from reopening reliably for the next one, which we fixed late in the project.</p>
-        <div class="chips"><span>Python</span><span>Autodesk Inventor</span><span>3D Printing</span><span>Robotics</span><span>Barcode Scanning</span></div>
-        <p class="team">Team Project With Hunt Zhang, Gurdit Sekhon, Kavishan Ponrajah And Ved Sudani</p>
+        <span class="pmore" aria-hidden="true"><span class="lbl">See The Build</span><span class="tg"></span></span>
       </div>
+      <div class="more2" id="p-qarm-d" inert><div><div class="in2">
+        <div class="mini">
+            <div class="media qa" id="qaph">
+              <div class="vid one"><figure><video src="img/qarm.mp4" poster="img/qarm.jpg" muted loop playsinline preload="none" aria-label="Robotic arm picking up a sponge and placing it in a bin"></video><figcaption>Scan, Pick And Pack (Sped Up)</figcaption></figure></div>
+              <div class="shots">
+                <div><button type="button" data-cap="Final claw assembly modelled in Autodesk Inventor"><img src="img/qarm-cad.jpg" alt="3D model of the two-gear claw assembly" loading="lazy"></button><span>3D Model In Inventor</span></div>
+                <div><button type="button" data-cap="Exploded assembly drawing with parts list: platform, gears, positioning and ending arms"><img src="img/qarm-exploded.jpg" alt="Exploded assembly drawing of the claw" loading="lazy"></button><span>Exploded Assembly Drawing</span></div>
+              </div>
+            </div>
+            <div class="mtext">
+              <p>A warehouse packing system built on a Q-Arm robot. A barcode scan tells the arm which item to move to, grip and pack.</p>
+              <ul>
+                <li><b>CAD:</b> modelled a translational claw in Autodesk Inventor, driven by a two-gear system off the arm's servo for an even, perpendicular grip on irregular items, with full assembly and part drawings.</li>
+                <li><b>Code:</b> built the Python control program. It reads product data from CSV files instead of hard-coding it, moves to calibrated x, y, z coordinates for each product, and pauses between moves to keep the arm from overheating.</li>
+                <li><b>Testing:</b> 3D printed and tested each version, then resized the servo gear holes and lengthened the claw arms for more contact with each item.</li>
+              </ul>
+              <p class="note2">The scan, move and pick worked end to end on the first item. A loose gear fit on the servo kept the claw from reopening reliably for the next one, which we fixed late in the project.</p>
+              <div class="chips"><span>Python</span><span>Autodesk Inventor</span><span>3D Printing</span><span>Robotics</span><span>Barcode Scanning</span></div>
+              <p class="team">Team Project With Hunt Zhang, Gurdit Sekhon, Kavishan Ponrajah And Ved Sudani</p>
+            </div>
+        </div>
+        <button type="button" class="btn pjx">Close</button>
+      </div></div></div>
     </article>
 
-    <article class="mini flip" id="p-rc" data-tags="code cad" style="margin-top:clamp(48px,6vw,80px)">
-      <div class="media photos" id="rcph">
-        <button type="button" id="rcm" class="main" data-cap="The finished RC car: 3D-printed chassis, servo steering and brushless motor"><img src="img/rc-car.jpg" alt="Black and red 3D-printed RC car with blue wheels" loading="lazy"></button>
-        <button type="button" id="rc0" data-cap="The 3D-printed chassis with the motor, gears and wiring"><img src="img/rc-chassis.jpg" alt="3D-printed RC car chassis with motor and gears" loading="lazy"></button>
-        <button type="button" id="rc1" data-cap="The 3D-printed steering wheel, read by an optical rotary encoder"><img src="img/rc-wheel.jpg" alt="Pink 3D-printed steering wheel on a stand" loading="lazy"></button>
-        <button type="button" id="rc2" data-cap="A pedal with its potentiometer, wired to an ESP32 on a breadboard"><img src="img/rc-pedal.jpg" alt="Black 3D-printed pedal wired to a breadboard and ESP32" loading="lazy"></button>
-        <button type="button" id="rc3" data-cap="The printed drive gears that later melted under the motor's speed"><img src="img/rc-gears.jpg" alt="Red 3D-printed gears on a metal axle" loading="lazy"></button>
-      </div>
-      <div class="mtext">
-        <span class="kick">Coursework · Grade 12 Computer Engineering (TEJ4M) · Spring 2025</span>
-        <h3>RC Car With A Real Steering Wheel And Pedals</h3>
-        <p>Instead of a joystick, we drove an RC car with a 3D-printed steering wheel and gas and brake pedals, so it felt like driving a real car.</p>
+    <article class="xp pj" id="p-rc" data-tags="code cad">
+      <div class="pjh">
+        <div class="pth"><img src="img/rc-car.jpg" alt="" loading="lazy" style="object-position:50% 50%"></div>
+        <div class="ptx">
+          <span class="kick">Coursework · Grade 12 Computer Engineering (TEJ4M) · Spring 2025</span>
+          <h3><button type="button" aria-expanded="false" aria-controls="p-rc-d">RC Car With A Real Steering Wheel And Pedals</button></h3>
+          <p>A prototype RC car driven with a 3D-printed steering wheel and pedals instead of a joystick, so it felt like a real car.</p>
+        </div>
         <div class="mnums">
           <div><b>3</b><span>ESP32 Boards</span></div>
           <div><b>~40 ms</b><span>Control Latency</span></div>
           <div><b>180°</b><span>Steering Range</span></div>
         </div>
-        <ul>
-          <li>Built the control system on three ESP32s: one reads the steering wheel's optical rotary encoder, one reads the throttle and brake potentiometers, and one on the car drives the motor and steering servo. They talk wirelessly over ESP-NOW.</li>
-          <li>Generated PWM motor signals with about 40 ms of latency, and calibrated encoder counts and ADC ranges so steering stayed proportional across 180° of wheel rotation.</li>
-        </ul>
-        <p class="note2">Prototype. The electronics and wireless controls worked together, but the drivetrain wasn't finished: our 3D-printed gears melted from friction at the motor's top speed. The big lesson was to print and order parts early.</p>
-        <div class="chips"><span>ESP32</span><span>ESP-NOW</span><span>Optical Encoder</span><span>Potentiometers</span><span>PWM</span><span>3D Printing</span></div>
-        <p class="team">Team Project With Ayaan Salim And Shayan Siddiqui</p>
+        <span class="pmore" aria-hidden="true"><span class="lbl">See The Build</span><span class="tg"></span></span>
       </div>
+      <div class="more2" id="p-rc-d" inert><div><div class="in2">
+        <div class="mini">
+            <div class="media photos" id="rcph">
+              <button type="button" id="rcm" class="main" data-cap="The finished RC car: 3D-printed chassis, servo steering and brushless motor"><img src="img/rc-car.jpg" alt="Black and red 3D-printed RC car with blue wheels" loading="lazy"></button>
+              <button type="button" id="rc0" data-cap="The 3D-printed chassis with the motor, gears and wiring"><img src="img/rc-chassis.jpg" alt="3D-printed RC car chassis with motor and gears" loading="lazy"></button>
+              <button type="button" id="rc1" data-cap="The 3D-printed steering wheel, read by an optical rotary encoder"><img src="img/rc-wheel.jpg" alt="Pink 3D-printed steering wheel on a stand" loading="lazy"></button>
+              <button type="button" id="rc2" data-cap="A pedal with its potentiometer, wired to an ESP32 on a breadboard"><img src="img/rc-pedal.jpg" alt="Black 3D-printed pedal wired to a breadboard and ESP32" loading="lazy"></button>
+              <button type="button" id="rc3" data-cap="The printed drive gears that later melted under the motor's speed"><img src="img/rc-gears.jpg" alt="Red 3D-printed gears on a metal axle" loading="lazy"></button>
+            </div>
+            <div class="mtext">
+              <ul>
+                <li>Built the control system on three ESP32s: one reads the steering wheel's optical rotary encoder, one reads the throttle and brake potentiometers, and one on the car drives the motor and steering servo. They talk wirelessly over ESP-NOW.</li>
+                <li>Generated PWM motor signals with about 40 ms of latency, and calibrated encoder counts and ADC ranges so steering stayed proportional across 180° of wheel rotation.</li>
+              </ul>
+              <p class="note2">Prototype. The electronics and wireless controls worked together, but the drivetrain wasn't finished: our 3D-printed gears melted from friction at the motor's top speed. The big lesson was to print and order parts early.</p>
+              <div class="chips"><span>ESP32</span><span>ESP-NOW</span><span>Optical Encoder</span><span>Potentiometers</span><span>PWM</span><span>3D Printing</span></div>
+              <p class="team">Team Project With Ayaan Salim And Shayan Siddiqui</p>
+            </div>
+        </div>
+        <button type="button" class="btn pjx">Close</button>
+      </div></div></div>
     </article>
 
     <div class="sub"><h3>Early Builds</h3><span>I-STEM Program · High School</span></div>
@@ -799,11 +874,21 @@ em[data-n]{font-style:normal;font-size:inherit;color:inherit}
   $('sk').innerHTML = sk.map(s=>`<div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[s.h]}</svg></span><h3>${s.h}</h3><span class="cnt">${s.l.length} Skills</span><ul>${s.l.map((x,i)=>proof[x]?`<li class="pr" style="--i:${i}"><button type="button" data-sk="${x}" aria-pressed="false">${x}</button></li>`:`<li style="--i:${i}">${x}</li>`).join('')}</ul></div>`).join('');
 
 
+  // expandable projects: clips only load and play while their project is open
+  const setPj=(p,o)=>{p.classList.toggle('open',o);p.querySelector('h3 button').setAttribute('aria-expanded',o);
+    p.querySelector('.more2').inert=!o;p.querySelector('.pmore .lbl').textContent=o?'Close':'See The Build';
+    p.querySelectorAll('video').forEach(v=>{if(!o)v.pause();else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})})};
+  document.querySelectorAll('.pj').forEach(p=>{
+    p.querySelector('h3 button').addEventListener('click',()=>setPj(p,!p.classList.contains('open')));
+    p.querySelector('.pjx').addEventListener('click',()=>{setPj(p,false);p.querySelector('h3 button').focus({preventScroll:true});
+      if(p.getBoundingClientRect().top<76)p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})});
+
   // flash + jump to a project, job or certificate
   const jump=id=>{let el=$(id);if(!el)return;
     if(el.matches('.xp>button')){const x=el.parentElement;if(!x.classList.contains('open'))el.click();el=x}
     if(el.matches('.cert'))el=el;
-    el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+    const pj=el.matches('.pj');if(pj){el.style.transition='none';el.classList.add('in');void el.offsetWidth;el.style.transition='';setPj(el,true)}
+    el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:pj?'start':'center'});
     el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1900)};
 
   // skills proof
@@ -945,7 +1030,7 @@ em[data-n]{font-style:normal;font-size:inherit;color:inherit}
       flying=false};
 
     // barbell: front view, a heavier plate joins every three reps
-    const bar=$('bar'), sides=[[$('pl'),-1],[$('pr'),1]], sizes=[[16,108,'#3d3634'],[14,90,'#6f6562'],[12,70,'#8c817e'],[10,50,'#c9c1b1']];
+    const bar=$('bar'), sides=[[$('plateL'),-1],[$('plateR'),1]], sizes=[[16,108,'#3d3634'],[14,90,'#6f6562'],[12,70,'#8c817e'],[10,50,'#c9c1b1']];
     sides.forEach(([g,dir])=>{let x=114;sizes.forEach(([w,h,c],n)=>{x+=w/2;
       const r=put(g,'rect',{x:240+dir*x-w/2,y:-h/2,width:w,height:h,rx:4,fill:c});r.style.cssText='transition:opacity .35s,transform .35s';
       if(n>1){r.style.opacity=0;r.style.transform=`translateX(${dir*26}px)`}x+=w/2+3});
@@ -975,7 +1060,7 @@ em[data-n]{font-style:normal;font-size:inherit;color:inherit}
   }
 
   // reveal
-  const els=document.querySelectorAll('.head,.pidx,.used,.about .wrap>*,.school,.tl>li,.feat,.sub,.mini>*,.eb,.vlist>.xp,.cert,.sk>div,.contact .wrap>*');
+  const els=document.querySelectorAll('.head,.pidx,.used,.about .wrap>*,.school,.tl>li,.feat,.sub,.pj,.eb,.vlist>.xp,.cert,.sk>div,.contact .wrap>*');
   const nums=document.querySelectorAll('[data-n]');
   if('IntersectionObserver' in window && !calm){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
