@@ -94,14 +94,20 @@ nav.open .nls{opacity:1;visibility:visible;transform:none}
 /* about */
 .about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:clamp(28px,6vw,88px);align-items:start}
 .about h2{margin-bottom:20px}
-.about p{font-size:17px}
-.glance{background:var(--pebd);color:var(--on);border-radius:28px;padding:clamp(24px,3vw,36px)}
-.glance h3{font-size:15px;font-family:Inter;font-weight:600;letter-spacing:0;margin-bottom:10px;opacity:.85}
-.glance div{display:grid;gap:2px;padding:14px 0;border-top:1px solid rgb(255 255 255 / .22)}
-.glance span{font-size:13px;opacity:.85}
-.glance strong{font-family:Manrope;font-size:18px}
-.glance .ph{background:rgb(255 255 255 / .18)}
+.about p{font-size:17px;text-wrap:pretty}
+.about .say{font:700 clamp(24px,2.7vw,34px)/1.2 Manrope,system-ui,sans-serif;letter-spacing:-.02em;color:var(--pebd);margin-bottom:22px;max-width:18ch;text-wrap:balance}
+.off{display:grid;gap:26px}
+.play{display:block;width:100%;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.play svg{display:block;width:100%;height:auto;overflow:visible}
+.play .ground{stroke:var(--peb);stroke-width:2;stroke-linecap:round}
+.play .shade{fill:var(--ink);opacity:.13}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:10px 0 0!important;max-width:none!important;font-size:15px!important;color:var(--soft)}
+.cap b{font:700 17px Manrope,system-ui,sans-serif;color:var(--ink)}
+.cap span{font-variant-numeric:tabular-nums}
+#ball{transition:opacity .2s}
+.play:hover #ball .kick,.play:hover .plates{filter:brightness(1.08)}
 @media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+@media(min-width:561px) and (max-width:860px){.off{grid-template-columns:1fr 1fr;align-items:end}}
 
 /* education */
 .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,64px)}
@@ -441,16 +447,40 @@ em[data-n]{font-style:normal;font-size:inherit;color:inherit}
   <div class="wrap">
     <div>
       <h2>A Bit About Me</h2>
-      <p>I'm a second-year Computer Engineering + Co-op student at McMaster University, and I'm happiest where hardware meets code. On the McMaster Solar Car electrical team I design PCBs in Altium. On my co-op at Vantage Endoscopy I diagnosed hardware and system faults in more than 400 imaging systems.</p>
-      <p>That started in high school. I spent four years in Aldershot's I-STEM program building hands-on engineering projects, and that's where I learned I like taking a real problem and turning it into something that works.</p>
+      <p class="say">I'm Happiest Where Hardware Meets Code.</p>
+      <p>I like taking a real problem and turning it into something that works. That started with four years of hands-on projects in Aldershot's I-STEM program. Now I'm studying Computer Engineering at McMaster and designing circuit boards for the Solar Car team.</p>
+      <p>When I'm not building something, I'm probably playing soccer or working out.</p>
     </div>
-    <aside class="glance" aria-label="At a glance">
-      <h3>At A Glance</h3>
-      <div><span>Studying</span><strong>B.Eng Computer Engineering + Co-op</strong></div>
-      <div><span>School</span><strong>McMaster University, Year 2</strong></div>
-      <div><span>Focus</span><strong>PCB Design And Embedded Systems</strong></div>
-      <div><span>Outside Class</span><strong>Playing Soccer And Working Out</strong></div>
-    </aside>
+    <div class="off">
+      <div>
+        <button class="play" id="shoot" type="button" aria-label="Shoot the soccer ball">
+          <svg viewBox="0 0 480 190" aria-hidden="true">
+            <path id="net" fill="none" stroke="#8c817e" stroke-width="1.3" opacity=".75"/>
+            <path d="M286 180V48H462V180" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+            <path class="ground" d="M4 182H476"/>
+            <ellipse class="shade" id="bsh" cx="74" cy="183" rx="24" ry="4"/>
+            <g id="ball"><g class="kick">
+              <circle r="26" fill="#f8f4ec"/>
+              <g fill="currentColor" clip-path="url(#bclip)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" id="patches"></g>
+              <circle r="26" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            </g></g>
+            <clipPath id="bclip"><circle r="26"/></clipPath>
+          </svg>
+        </button>
+        <p class="cap"><b>On The Pitch</b><span id="goals">Tap To Shoot</span></p>
+      </div>
+      <div>
+        <button class="play" id="lift" type="button" aria-label="Lift the barbell">
+          <svg viewBox="0 -6 480 164" aria-hidden="true">
+            <path class="ground" d="M4 151H476"/>
+            <ellipse class="shade" cx="108" cy="152" rx="46" ry="4"/><ellipse class="shade" cx="372" cy="152" rx="46" ry="4"/>
+            <path id="bar" fill="none" stroke="#8c817e" stroke-width="7" stroke-linecap="round"/>
+            <g class="plates" id="pl"></g><g class="plates" id="pr"></g>
+          </svg>
+        </button>
+        <p class="cap"><b>In The Gym</b><span id="reps">Tap To Lift</span></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -878,6 +908,71 @@ em[data-n]{font-style:normal;font-size:inherit;color:inherit}
   // count-up
   const count=el=>{const n=+el.dataset.n;if(calm||!n){el.textContent=n;return}let t0;
     const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+
+  // about: soccer ball and barbell
+  {
+    const NS='http://www.w3.org/2000/svg', put=(par,tag,at)=>{const n=document.createElementNS(NS,tag);for(const k in at)n.setAttribute(k,at[k]);par.append(n);return n};
+    const wait=ms=>new Promise(r=>setTimeout(r,ms));
+    const tween=(ms,fn)=>new Promise(done=>{let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/ms);fn(k);k<1?requestAnimationFrame(f):done()};requestAnimationFrame(f)});
+    const io=k=>k<.5?4*k*k*k:1-(-2*k+2)**3/2;
+
+    // ball: one centre pentagon, five edge patches, seams between them
+    const pt=(r,d)=>[r*Math.sin(d*Math.PI/180),-r*Math.cos(d*Math.PI/180)].map(n=>n.toFixed(1)).join(' ');
+    const five=[0,72,144,216,288], pa=$('patches');
+    put(pa,'path',{d:'M'+five.map(d=>pt(9.5,d)).join('L')+'Z'});
+    five.forEach(d=>{put(pa,'path',{d:`M${pt(9.5,d)}L${pt(18,d)}`});
+      put(pa,'path',{d:`M${pt(18,d)}L${pt(22.5,d-23)}L${pt(29,d-18)}L${pt(29,d+18)}L${pt(22.5,d+23)}Z`});
+      put(pa,'path',{d:`M${pt(22.5,d+23)}L${pt(22.5,d+49)}`})});
+    const ball=$('ball'), bsh=$('bsh'), net=$('net'), X0=74, G=181;
+    const setBall=(x,y,sc,rot)=>{ball.setAttribute('transform',`translate(${x} ${y}) scale(${sc}) rotate(${rot})`);
+      const up=Math.max(0,G-26*sc-y);bsh.setAttribute('cx',x);bsh.setAttribute('rx',Math.max(5,24*sc-up*.13))};
+    const drawNet=(hx,hy,a)=>{const q=(x,y)=>{const dx=x-hx,dy=y-hy,f=a*Math.exp(-(dx*dx+dy*dy)/1500);return (x+dx*.05*f+f*.25).toFixed(1)+' '+(y+dy*.05*f-f*.6).toFixed(1)};
+      let d='';for(let x=300;x<462;x+=15){d+='M'+q(x,50);for(let y=60;y<=180;y+=10)d+='L'+q(x,y)}
+      for(let y=63;y<180;y+=15){d+='M'+q(288,y);for(let x=298;x<=460;x+=9)d+='L'+q(x,y)}net.setAttribute('d',d)};
+    setBall(X0,G-26,1,0);drawNet(0,0,0);
+    let flying=false,goals=0,played=false;
+    const shoot=async()=>{
+      if(flying)return;flying=true;
+      const tx=318+Math.random()*112, ty=78+Math.random()*52, sc=.66, top=Math.min(ty,90)-70;
+      await tween(130,k=>setBall(X0-10*Math.sin(k*Math.PI/2),G-26,1,-22*k));
+      await tween(620,k=>{const e=1-(1-k)**1.5,u=1-e;setBall(u*u*(X0-10)+2*u*e*205+e*e*tx,u*u*(G-26)+2*u*e*top+e*e*ty,1-(1-sc)*e,-22+700*e)});
+      tween(900,k=>drawNet(tx,ty,22*Math.cos(k*15)*(1-k)**2));
+      const fl=G-26*sc;
+      await tween(560,k=>{const f=k<.55?(k/.55)**2:1-.22*Math.sin((k-.55)/.45*Math.PI);setBall(tx-14*k,ty+(fl-ty)*f,sc,678-60*k)});
+      await wait(260);ball.style.opacity=0;await wait(220);
+      setBall(-34,G-26,1,-260);ball.style.opacity=1;
+      await tween(800,k=>{const e=1-(1-k)**3;setBall(-34+(X0+34)*e,G-26,1,-238*(1-e))});
+      flying=false};
+
+    // barbell: front view, a heavier plate joins every three reps
+    const bar=$('bar'), sides=[[$('pl'),-1],[$('pr'),1]], sizes=[[16,108,'#3d3634'],[14,90,'#6f6562'],[12,70,'#8c817e'],[10,50,'#c9c1b1']];
+    sides.forEach(([g,dir])=>{let x=114;sizes.forEach(([w,h,c],n)=>{x+=w/2;
+      const r=put(g,'rect',{x:240+dir*x-w/2,y:-h/2,width:w,height:h,rx:4,fill:c});r.style.cssText='transition:opacity .35s,transform .35s';
+      if(n>1){r.style.opacity=0;r.style.transform=`translateX(${dir*26}px)`}x+=w/2+3});
+      put(g,'rect',{x:240+dir*108-4,y:-9,width:8,height:18,rx:3,fill:'#6f6562'})});
+    const setBar=(h,b)=>{const y=96-46*h;sides.forEach(([g])=>g.setAttribute('transform',`translate(0 ${y+b})`));
+      bar.setAttribute('d',`M42 ${y+b*1.5}Q240 ${y-b*1.5} 438 ${y+b*1.5}`)};
+    setBar(0,0);
+    let lifting=false,reps=0;
+    const lift=async()=>{
+      if(lifting)return;lifting=true;
+      await tween(620,k=>setBar(io(k),9*Math.sin(k*Math.PI)*(1-k*.4)));
+      await tween(260,k=>setBar(1,-3*Math.sin(k*Math.PI*2)*(1-k)));
+      await tween(430,k=>setBar(1-k*k,-5*Math.sin(k*Math.PI)));
+      await tween(260,k=>setBar(.07*Math.sin(k*Math.PI),3*Math.sin(k*Math.PI*2)*(1-k)));
+      lifting=false};
+    const load=()=>[2,3].forEach(n=>{if(reps>=(n-1)*3)sides.forEach(([g])=>{g.children[n].style.opacity=1;g.children[n].style.transform='none'})});
+
+    $('shoot').addEventListener('click',()=>{played=true;if(flying)return;goals++;const n=goals;
+      if(calm){$('goals').textContent='Goals: '+n;return}
+      shoot();setTimeout(()=>$('goals').textContent='Goals: '+n,760)});
+    $('lift').addEventListener('click',()=>{played=true;if(lifting)return;reps++;const n=reps;
+      if(!calm)lift();setTimeout(()=>{$('reps').textContent='Reps: '+n;load()},calm?0:620)});
+
+    // plays by itself while on screen, until someone taps
+    if('IntersectionObserver' in window && !calm){let on=false,timer;const loop=async()=>{if(!on||played)return;shoot();await wait(1500);if(on&&!played)lift();timer=setTimeout(loop,5200)};
+      new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v===on)return;on=v;clearTimeout(timer);if(on)timer=setTimeout(loop,900)},{threshold:.5}).observe(document.querySelector('.off'))}
+  }
 
   // reveal
   const els=document.querySelectorAll('.head,.pidx,.used,.about .wrap>*,.school,.tl>li,.feat,.sub,.mini>*,.eb,.vlist>.xp,.cert,.sk>div,.contact .wrap>*');
